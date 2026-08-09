@@ -2,32 +2,45 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>بحبك يا وزة</title>
+    <title>مفاجأة خاصة</title>
     <style>
-        body {
-            background: linear-gradient(to bottom, #ff758c, #ff7eb3);
-            color: white;
-            text-align: center;
-            font-family: 'Arial', sans-serif;
-            padding: 50px;
-            height: 100vh;
-            margin: 0;
-        }
-        h1 { font-size: 60px; text-shadow: 2px 2px 4px #000; }
-        .photo { width: 300px; border-radius: 50%; border: 8px solid white; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
-        .audio-box { margin-top: 30px; }
+        body { background: linear-gradient(to bottom, #ff758c, #ff7eb3); color: white; text-align: center; font-family: sans-serif; padding-top: 50px; height: 100vh; margin: 0; }
+        #content { display: none; }
+        .photo { width: 250px; border-radius: 50%; border: 6px solid white; margin: 20px; box-shadow: 0 0 15px rgba(0,0,0,0.3); }
+        input, button { padding: 10px 20px; font-size: 18px; border-radius: 10px; border: none; }
+        button { background: #fff; color: #ff4d79; font-weight: bold; cursor: pointer; }
     </style>
 </head>
 <body>
-    <h1>بحبك يا وزة ❤️</h1>
-    <p>أنتِ حياتي وكل دنيتي</p>
-    
-    <img src="my-photo.jpg" class="photo" alt="صورة">
-    
-    <div class="audio-box">
+    <div id="login-box">
+        <h2>🔒 الموقع محمي، اكتب كلمة السر:</h2>
+        <input type="password" id="pass" placeholder="اكتب الباسورد">
+        <br><br>
+        <button onclick="checkPass()">دخول</button>
+        <p id="error" style="color: yellow;"></p>
+    </div>
+
+    <div id="content">
+        <h1>بحبك يا وزة ❤️</h1>
+        
+        <img src="IMG-20260809-WA0007.jpg" class="photo">
+        <br>
+        
         <audio controls autoplay loop>
-            <source src="my-song.mp3" type="audio/mpeg">
+            <source src="bee6069bf54cf80664d6ce9e97e8f3ac.mp3" type="audio/mpeg">
         </audio>
     </div>
+
+    <script>
+        function checkPass() {
+            // تم تغيير كلمة السر هنا إلى love
+            if (document.getElementById("pass").value === "love") {
+                document.getElementById("login-box").style.display = "none";
+                document.getElementById("content").style.display = "block";
+            } else {
+                document.getElementById("error").innerText = "كلمة السر خطأ يا حب!";
+            }
+        }
+    </script>
 </body>
-</htm
+</html>
