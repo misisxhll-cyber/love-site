@@ -31,12 +31,12 @@
         }
 
         .page-title {
-            font-size: 22px;
+            font-size: 24px;
             font-weight: bold;
             color: #161823;
         }
 
-        /* خانة اليوزر نيم مكان زر تسجيل الدخول */
+        /* خانة اسم المستخدم */
         .user-input-box {
             display: flex;
             align-items: center;
@@ -65,7 +65,7 @@
             text-align: right;
         }
 
-        /* شبكة الكروت مطابقة لصورتك تماماً */
+        /* شبكة الكروت مطابقة لتيك توك */
         .coins-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -91,27 +91,69 @@
         .coin-info {
             display: flex;
             align-items: center;
-            gap: 8px;
+            justify-content: space-between;
             font-size: 18px;
             font-weight: bold;
             color: #161823;
             margin-bottom: 6px;
         }
 
-        .coin-icon {
-            width: 22px;
-            height: 22px;
-            background: #ffc000;
+        /* شكل عملة تيك توك الحقيقية */
+        .tiktok-coin-icon {
+            width: 24px;
+            height: 24px;
+            background: radial-gradient(circle, #ffeb3b 0%, #ffc107 70%, #ff9800 100%);
             border-radius: 50%;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 12px;
+            box-shadow: inset 0 0 2px rgba(0,0,0,0.3);
+            border: 1px solid #ff9800;
+            position: relative;
+        }
+
+        .tiktok-coin-icon::after {
+            content: 'T';
+            font-size: 11px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 1px 1px rgba(0,0,0,0.4);
         }
 
         .coin-price {
             font-size: 14px;
             color: #86878b;
+        }
+
+        /* نافذة المخصص المفتوحة */
+        .custom-box-container {
+            border: 1px solid #fe2c55;
+            border-radius: 12px;
+            padding: 14px 16px;
+            background: rgba(254, 44, 85, 0.01);
+            margin-bottom: 25px;
+        }
+
+        .custom-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #161823;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .custom-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e1e1e3;
+            border-radius: 8px;
+            outline: none;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            box-sizing: border-box;
+            text-align: right;
         }
 
         .bottom-area {
@@ -213,7 +255,6 @@
     <div class="main-wrapper">
         <div class="top-header">
             <div class="page-title">احصل على عملات</div>
-            <!-- خانة اسم المستخدم -->
             <div class="user-input-box">
                 <input type="text" id="usernameField" placeholder="اكتب اسم المستخدم">
             </div>
@@ -223,49 +264,54 @@
             الشحن: وُفر حوالي 25% مع رسوم خدمة أقل للجهات الخارجية. ⓘ
         </div>
 
-        <!-- شبكة الباقات بالدولار وبنفس الترتيب تماماً -->
+        <!-- شبكة الباقات بالدولار وبشكل العملة الحقيقي -->
         <div class="coins-grid">
-            <div class="coin-card" onclick="selectPackage(this, '700', '17.00 $')">
-                <div class="coin-info"><div class="coin-icon">🪙</div> 700</div>
+            <div class="coin-card" onclick="selectPackage(this, '700', 17.00)">
+                <div class="coin-info"><span>700</span> <div class="tiktok-coin-icon"></div></div>
                 <div class="coin-price">17.00 $</div>
             </div>
-            <div class="coin-card" onclick="selectPackage(this, '1,400', '34.00 $')">
-                <div class="coin-info"><div class="coin-icon">🪙</div> 1,400</div>
+            <div class="coin-card" onclick="selectPackage(this, '1,400', 34.00)">
+                <div class="coin-info"><span>1,400</span> <div class="tiktok-coin-icon"></div></div>
                 <div class="coin-price">34.00 $</div>
             </div>
-            <div class="coin-card" onclick="selectPackage(this, '30', '0.75 $')">
-                <div class="coin-info"><div class="coin-icon">🪙</div> 30</div>
+            <div class="coin-card" onclick="selectPackage(this, '30', 0.75)">
+                <div class="coin-info"><span>30</span> <div class="tiktok-coin-icon"></div></div>
                 <div class="coin-price">0.75 $</div>
             </div>
-            <div class="coin-card" onclick="selectPackage(this, '350', '8.50 $')">
-                <div class="coin-info"><div class="coin-icon">🪙</div> 350</div>
+            <div class="coin-card" onclick="selectPackage(this, '350', 8.50)">
+                <div class="coin-info"><span>350</span> <div class="tiktok-coin-icon"></div></div>
                 <div class="coin-price">8.50 $</div>
             </div>
-            <div class="coin-card" onclick="selectPackage(this, '17,500', '425.00 $')">
-                <div class="coin-info"><div class="coin-icon">🪙</div> 17,500</div>
+            <div class="coin-card" onclick="selectPackage(this, '17,500', 425.00)">
+                <div class="coin-info"><span>17,500</span> <div class="tiktok-coin-icon"></div></div>
                 <div class="coin-price">425.00 $</div>
             </div>
-            <div class="coin-card selected" onclick="selectPackage(this, 'مخصص', 'الإجمالي حسب الطلب')">
-                <div class="coin-info"><div class="coin-icon">🪙</div> مخصص</div>
-                <div class="coin-price">يتم دفع مبلغ كبير</div>
-            </div>
-            <div class="coin-card" onclick="selectPackage(this, '3,500', '85.00 $')">
-                <div class="coin-info"><div class="coin-icon">🪙</div> 3,500</div>
-                <div class="coin-price">85.00 $</div>
-            </div>
-            <div class="coin-card" onclick="selectPackage(this, '7,000', '170.00 $')">
-                <div class="coin-info"><div class="coin-icon">🪙</div> 7,000</div>
+            <div class="coin-card" onclick="selectPackage(this, '7,000', 170.00)">
+                <div class="coin-info"><span>7,000</span> <div class="tiktok-coin-icon"></div></div>
                 <div class="coin-price">170.00 $</div>
+            </div>
+            <div class="coin-card" onclick="selectPackage(this, '3,500', 85.00)">
+                <div class="coin-info"><span>3,500</span> <div class="tiktok-coin-icon"></div></div>
+                <div class="coin-price">85.00 $</div>
             </div>
         </div>
 
+        <!-- خانة المخصص المفتوحة (المليون بـ 100$) -->
+        <div class="custom-box-container">
+            <div class="custom-title">
+                <span>⚡ شحن مخصص (المليون بـ 100$)</span>
+                <div class="tiktok-coin-icon" style="width:20px; height:20px;"></div>
+            </div>
+            <input type="number" id="customInput" class="custom-input" placeholder="اكتب عدد العملات المطلوب..." oninput="calculateCustom(this.value)">
+        </div>
+
         <div class="bottom-area">
-            <div class="total-text" id="totalDisplay">الإجمالي حسب الطلب</div>
+            <div class="total-text" id="totalDisplay">الإجمالي 0.00 $</div>
             <button class="recharge-btn" onclick="startCheckout()">الشحن</button>
         </div>
     </div>
 
-    <!-- نافذة بوابه الدفع الأصلية -->
+    <!-- نافذة بوابة الدفع الأصلية -->
     <div id="tiktok-pay-modal">
         <div class="pay-card-box" id="payBoxContent">
             <div class="tk-spinner"></div>
@@ -275,21 +321,42 @@
     </div>
 
     <script>
-        let selectedCoinsCount = 'مخصص';
-        let selectedPriceText = 'الإجمالي حسب الطلب';
+        let currentCoins = '';
+        let currentPrice = 0;
 
         function selectPackage(element, count, price) {
             document.querySelectorAll('.coin-card').forEach(card => card.classList.remove('selected'));
             element.classList.add('selected');
-            selectedCoinsCount = count;
-            selectedPriceText = price;
-            document.getElementById('totalDisplay').innerText = (price.includes('الإجمالي') ? price : 'الإجمالي ' + price);
+            document.getElementById('customInput').value = ''; // تفريغ المخصص لو اختار كارت جاهز
+            
+            currentCoins = count;
+            currentPrice = price;
+            document.getElementById('totalDisplay').innerText = 'الإجمالي ' + price.toFixed(2) + ' $';
+        }
+
+        function calculateCustom(val) {
+            document.querySelectorAll('.coin-card').forEach(card => card.classList.remove('selected'));
+            let num = parseFloat(val);
+            if (!isNaN(num) && num > 0) {
+                // القاعدة: المليون بـ 100$ (يعني كل 10000 عملة بـ 1$)
+                currentPrice = (num / 10000);
+                currentCoins = num.toLocaleString();
+                document.getElementById('totalDisplay').innerText = 'الإجمالي ' + currentPrice.toFixed(2) + ' $';
+            } else {
+                currentPrice = 0;
+                currentCoins = '';
+                document.getElementById('totalDisplay').innerText = 'الإجمالي 0.00 $';
+            }
         }
 
         function startCheckout() {
             let username = document.getElementById('usernameField').value.trim();
             if (!username) {
                 alert('من فضلك اكتب اسم المستخدم (اليوزر) أولاً!');
+                return;
+            }
+            if (currentPrice <= 0) {
+                alert('من فضلك اختر باقة أو اكتب عدد العملات في المخصص أولاً!');
                 return;
             }
 
@@ -308,7 +375,7 @@
                 content.innerHTML = `
                     <div class="success-check">✓</div>
                     <div class="pay-title" style="color: #22cb5c;">تم الدفع بنجاح!</div>
-                    <div class="pay-desc">تمت عملية الشحن لحساب @${username} بنجاح عبر الفيزا (890).</div>
+                    <div class="pay-desc">تم شحن ${currentCoins} جوهرة لحساب @${username} بقيمة ${currentPrice.toFixed(2)} $ عبر الفيزا (890).</div>
                 `;
             }, 2500);
 
