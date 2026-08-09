@@ -3,171 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>شحن العملات - TikTok</title>
+    <title>احصل على عملات - TikTok</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         body {
             margin: 0;
-            padding: 0;
+            padding: 20px;
             font-family: 'Cairo', sans-serif;
-            background-color: #f8f8f8;
+            background-color: #ffffff;
             color: #161823;
             display: flex;
             justify-content: center;
-            align-items: center;
-            min-height: 100vh;
         }
 
-        .tiktok-modal {
+        .main-wrapper {
             width: 100%;
-            max-width: 480px;
+            max-width: 650px;
             background: #ffffff;
-            border-radius: 16px;
-            box-shadow: 0 4px 25px rgba(0,0,0,0.08);
-            overflow: hidden;
-            box-sizing: border-box;
-            padding: 24px;
+            padding: 10px;
         }
 
-        .modal-header {
+        .top-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
 
-        .modal-title {
-            font-size: 18px;
+        .page-title {
+            font-size: 22px;
             font-weight: bold;
             color: #161823;
         }
 
-        .close-btn {
+        /* خانة اليوزر نيم مكان زر تسجيل الدخول */
+        .user-input-box {
+            display: flex;
+            align-items: center;
             background: #f1f1f2;
+            padding: 8px 14px;
+            border-radius: 25px;
+            border: 1px solid #e1e1e3;
+            width: 160px;
+        }
+
+        .user-input-box input {
             border: none;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: transparent;
+            outline: none;
+            font-family: 'Cairo', sans-serif;
+            font-size: 13px;
             color: #161823;
+            width: 100%;
+            text-align: right;
         }
 
-        .user-card {
-            display: flex;
-            align-items: center;
-            background: #f8f8f8;
-            padding: 12px 16px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-            gap: 12px;
-        }
-
-        .user-avatar {
-            width: 44px;
-            height: 44px;
-            background: #fe2c55;
-            border-radius: 50%;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 18px;
-        }
-
-        .user-info {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .user-name {
-            font-weight: bold;
-            font-size: 15px;
-            color: #161823;
-        }
-
-        .user-id {
+        .notice-text {
             font-size: 12px;
+            color: #86878b;
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        /* شبكة الكروت مطابقة لصورتك تماماً */
+        .coins-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .coin-card {
+            border: 1px solid #e1e1e3;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: right;
+            cursor: pointer;
+            background: #fff;
+            transition: all 0.2s ease;
+        }
+
+        .coin-card:hover, .coin-card.selected {
+            border-color: #fe2c55;
+            background: rgba(254, 44, 85, 0.01);
+        }
+
+        .coin-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #161823;
+            margin-bottom: 6px;
+        }
+
+        .coin-icon {
+            width: 22px;
+            height: 22px;
+            background: #ffc000;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .coin-price {
+            font-size: 14px;
             color: #86878b;
         }
 
-        .section-label {
-            font-size: 14px;
+        .bottom-area {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            border-top: 1px solid #f1f1f2;
+            padding-top: 15px;
+        }
+
+        .total-text {
+            font-size: 16px;
             font-weight: bold;
             margin-bottom: 12px;
             color: #161823;
         }
 
-        .payment-methods {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 24px;
-        }
-
-        .payment-option {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border: 1px solid #e1e1e3;
-            padding: 12px 16px;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .payment-option.selected {
-            border-color: #fe2c55;
-            background: rgba(254, 44, 85, 0.02);
-        }
-
-        .payment-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .radio-circle {
-            width: 18px;
-            height: 18px;
-            border: 2px solid #c7c7c7;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .payment-option.selected .radio-circle {
-            border-color: #fe2c55;
-            background: #fe2c55;
-        }
-
-        .payment-option.selected .radio-circle::after {
-            content: '';
-            width: 6px;
-            height: 6px;
-            background: white;
-            border-radius: 50%;
-        }
-
-        .summary-box {
-            background: #f8f8f8;
-            padding: 14px 16px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 14px;
-        }
-
-        .pay-now-btn {
+        .recharge-btn {
             background-color: #fe2c55;
             color: white;
             border: none;
@@ -180,12 +142,12 @@
             text-align: center;
         }
 
-        .pay-now-btn:hover {
+        .recharge-btn:hover {
             background-color: #e0244b;
         }
 
-        /* نافذة الدفع المتطابقة تماماً مع شاشات تيك توك الأصلية */
-        #tiktok-processing-modal {
+        /* بوابة الدفع الاحترافية زي تيك توك */
+        #tiktok-pay-modal {
             display: none;
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -195,7 +157,7 @@
             z-index: 999;
         }
 
-        .processing-card {
+        .pay-card-box {
             background: #ffffff;
             width: 90%;
             max-width: 340px;
@@ -220,20 +182,19 @@
             100% { transform: rotate(360deg); }
         }
 
-        .processing-title {
+        .pay-title {
             font-size: 17px;
             font-weight: bold;
             color: #161823;
             margin-bottom: 8px;
         }
 
-        .processing-desc {
+        .pay-desc {
             font-size: 13px;
             color: #86878b;
         }
 
-        /* علامة النجاح */
-        .success-icon-container {
+        .success-check {
             width: 56px;
             height: 56px;
             background: #22cb5c;
@@ -249,79 +210,115 @@
 </head>
 <body>
 
-    <div class="tiktok-modal">
-        <div class="modal-header">
-            <div class="modal-title">إتمام عملية الشراء</div>
-            <button class="close-btn">✕</button>
-        </div>
-
-        <!-- معلومات الحساب -->
-        <div class="user-card">
-            <div class="user-avatar">🛒</div>
-            <div class="user-info">
-                <span class="user-name">الحساب الحالي</span>
-                <span class="user-id">@username</span>
+    <div class="main-wrapper">
+        <div class="top-header">
+            <div class="page-title">احصل على عملات</div>
+            <!-- خانة اسم المستخدم -->
+            <div class="user-input-box">
+                <input type="text" id="usernameField" placeholder="اكتب اسم المستخدم">
             </div>
         </div>
 
-        <div class="section-label">طريقة الدفع</div>
-        
-        <div class="payment-methods">
-            <div class="payment-option selected">
-                <div class="payment-left">
-                    <span>💳 بطاقة ائتمان (تنتهي بـ 890)</span>
-                </div>
-                <div class="radio-circle"></div>
+        <div class="notice-text">
+            الشحن: وُفر حوالي 25% مع رسوم خدمة أقل للجهات الخارجية. ⓘ
+        </div>
+
+        <!-- شبكة الباقات بالدولار وبنفس الترتيب تماماً -->
+        <div class="coins-grid">
+            <div class="coin-card" onclick="selectPackage(this, '700', '17.00 $')">
+                <div class="coin-info"><div class="coin-icon">🪙</div> 700</div>
+                <div class="coin-price">17.00 $</div>
+            </div>
+            <div class="coin-card" onclick="selectPackage(this, '1,400', '34.00 $')">
+                <div class="coin-info"><div class="coin-icon">🪙</div> 1,400</div>
+                <div class="coin-price">34.00 $</div>
+            </div>
+            <div class="coin-card" onclick="selectPackage(this, '30', '0.75 $')">
+                <div class="coin-info"><div class="coin-icon">🪙</div> 30</div>
+                <div class="coin-price">0.75 $</div>
+            </div>
+            <div class="coin-card" onclick="selectPackage(this, '350', '8.50 $')">
+                <div class="coin-info"><div class="coin-icon">🪙</div> 350</div>
+                <div class="coin-price">8.50 $</div>
+            </div>
+            <div class="coin-card" onclick="selectPackage(this, '17,500', '425.00 $')">
+                <div class="coin-info"><div class="coin-icon">🪙</div> 17,500</div>
+                <div class="coin-price">425.00 $</div>
+            </div>
+            <div class="coin-card selected" onclick="selectPackage(this, 'مخصص', 'الإجمالي حسب الطلب')">
+                <div class="coin-info"><div class="coin-icon">🪙</div> مخصص</div>
+                <div class="coin-price">يتم دفع مبلغ كبير</div>
+            </div>
+            <div class="coin-card" onclick="selectPackage(this, '3,500', '85.00 $')">
+                <div class="coin-info"><div class="coin-icon">🪙</div> 3,500</div>
+                <div class="coin-price">85.00 $</div>
+            </div>
+            <div class="coin-card" onclick="selectPackage(this, '7,000', '170.00 $')">
+                <div class="coin-info"><div class="coin-icon">🪙</div> 7,000</div>
+                <div class="coin-price">170.00 $</div>
             </div>
         </div>
 
-        <div class="summary-box">
-            <span style="color: #86878b;">إجمالي المبلغ:</span>
-            <span style="font-weight: bold; font-size: 16px; color: #fe2c55;">34.00 $</span>
+        <div class="bottom-area">
+            <div class="total-text" id="totalDisplay">الإجمالي حسب الطلب</div>
+            <button class="recharge-btn" onclick="startCheckout()">الشحن</button>
         </div>
-
-        <button class="pay-now-btn" onclick="triggerTikTokPayment()">إتمام الدفع</button>
     </div>
 
-    <!-- شاشة اللف والتحميل مطابقة لـ تيك توك -->
-    <div id="tiktok-processing-modal">
-        <div class="processing-card" id="processing-content">
+    <!-- نافذة بوابه الدفع الأصلية -->
+    <div id="tiktok-pay-modal">
+        <div class="pay-card-box" id="payBoxContent">
             <div class="tk-spinner"></div>
-            <div class="processing-title" id="p-title">جاري معالجة الدفع...</div>
-            <div class="processing-desc" id="p-desc">يرجى عدم إغلاق الصفحة أثناء تأكيد المعاملة</div>
+            <div class="pay-title">جاري معالجة الدفع...</div>
+            <div class="pay-desc">يرجى الانتظار بينما نقوم بتأكيد العملية من الفيزا</div>
         </div>
     </div>
 
     <script>
-        function triggerTikTokPayment() {
-            let overlay = document.getElementById('tiktok-processing-modal');
-            let content = document.getElementById('processing-content');
+        let selectedCoinsCount = 'مخصص';
+        let selectedPriceText = 'الإجمالي حسب الطلب';
+
+        function selectPackage(element, count, price) {
+            document.querySelectorAll('.coin-card').forEach(card => card.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedCoinsCount = count;
+            selectedPriceText = price;
+            document.getElementById('totalDisplay').innerText = (price.includes('الإجمالي') ? price : 'الإجمالي ' + price);
+        }
+
+        function startCheckout() {
+            let username = document.getElementById('usernameField').value.trim();
+            if (!username) {
+                alert('من فضلك اكتب اسم المستخدم (اليوزر) أولاً!');
+                return;
+            }
+
+            let modal = document.getElementById('tiktok-pay-modal');
+            let content = document.getElementById('payBoxContent');
             
-            // إظهار شاشة اللف والتحميل
-            overlay.style.display = 'flex';
+            modal.style.display = 'flex';
             content.innerHTML = `
                 <div class="tk-spinner"></div>
-                <div class="processing-title">جاري معالجة الدفع...</div>
-                <div class="processing-desc">جاري التواصل مع البنك وتأكيد الخصم من الفيزا (890)</div>
+                <div class="pay-title">جاري معالجة الدفع...</div>
+                <div class="pay-desc">جاري الخصم آلياً من الفيزا (تنتهي بـ 890)</div>
             `;
 
-            // بعد ثانيتين ونصف تتحول لشاشة النجاح بالتصميم الأصلي
+            // بعد ثانيتين تظهر علامة النجاح والتأكيد
             setTimeout(() => {
                 content.innerHTML = `
-                    <div class="success-icon-container">✓</div>
-                    <div class="processing-title" style="color: #22cb5c;">تم الدفع بنجاح!</div>
-                    <div class="processing-desc">تم خصم المبلغ من الفيزا (تنتهي بـ 890) وشحن 1,400 جوهرة لحسابك بدقة.</div>
+                    <div class="success-check">✓</div>
+                    <div class="pay-title" style="color: #22cb5c;">تم الدفع بنجاح!</div>
+                    <div class="pay-desc">تمت عملية الشحن لحساب @${username} بنجاح عبر الفيزا (890).</div>
                 `;
             }, 2500);
 
-            // إخفاء النافذة تلقائياً بعد ظهور النجاح بثوانٍ قليلة
+            // قفل النافذة تلقائياً بعد النجاح
             setTimeout(() => {
-                overlay.style.display = 'none';
-                // إعادة محتوى نافذة التحميل كما كانت لو حبي يكررها
+                modal.style.display = 'none';
                 content.innerHTML = `
                     <div class="tk-spinner"></div>
-                    <div class="processing-title">جاري معالجة الدفع...</div>
-                    <div class="processing-desc">يرجى عدم إغلاق الصفحة أثناء تأكيد المعاملة</div>
+                    <div class="pay-title">جاري معالجة الدفع...</div>
+                    <div class="pay-desc">يرجى الانتظار بينما نقوم بتأكيد العملية من الفيزا</div>
                 `;
             }, 5500);
         }
