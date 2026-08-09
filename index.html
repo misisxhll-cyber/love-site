@@ -2,43 +2,213 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>مفاجأة خاصة</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاجأة لوزة ❤️</title>
+    <!-- استخدام خطوط جوجل العربية الأنيقة -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        body { background: linear-gradient(to bottom, #ff758c, #ff7eb3); color: white; text-align: center; font-family: sans-serif; padding-top: 50px; height: 100vh; margin: 0; }
-        #content { display: none; }
-        .photo { width: 250px; border-radius: 50%; border: 6px solid white; margin: 20px; box-shadow: 0 0 15px rgba(0,0,0,0.3); }
-        input, button { padding: 10px 20px; font-size: 18px; border-radius: 10px; border: none; }
-        button { background: #fff; color: #ff4d79; font-weight: bold; cursor: pointer; }
+        /* تصميم الخلفية المتحركة (القلوب) */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            font-family: 'Cairo', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fad0c4, #ffdde1);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* تأثير القلوب المتساقطة */
+        .heart {
+            position: absolute;
+            top: -10%;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.5em;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* شاشة تسجيل الدخول */
+        #login-box {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 300px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        #login-box h2 { color: #d81b60; margin-bottom: 20px; }
+        #login-box input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 2px solid #f48fb1;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        #login-box button {
+            background: linear-gradient(45deg, #d81b60, #ec407a);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: bold;
+        }
+        #login-box button:hover { transform: scale(1.05); }
+        #error-msg { color: #c62828; margin-top: 10px; display: none; }
+
+        /* محتوى الموقع (يظهر بعد الباسورد) */
+        #content {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translate(-50%, -60%); opacity: 0; }
+            to { transform: translate(-50%, -50%); opacity: 1; }
+        }
+
+        .photo-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px auto;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(216, 27, 96, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(216, 27, 96, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(216, 27, 96, 0); }
+        }
+
+        .content-title {
+            font-size: 36px;
+            color: #d81b60;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .content-text {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .audio-player {
+            width: 100%;
+            margin-top: 15px;
+            outline: none;
+            border-radius: 25px;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* استجابة الموبايل */
+        @media (max-width: 600px) {
+            #login-box, #content { width: 80%; padding: 25px; }
+            .content-title { font-size: 28px; }
+            .photo-container { width: 140px; height: 140px; }
+        }
     </style>
 </head>
 <body>
+
+    <!-- تأثير القلوب -->
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's'; // سرعة عشوائية
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 300); // إنشاء قلب جديد كل 0.3 ثانية
+    </script>
+
+    <!-- شاشة تسجيل الدخول -->
     <div id="login-box">
-        <h2>🔒 الموقع محمي، اكتب كلمة السر:</h2>
-        <input type="password" id="pass" placeholder="اكتب الباسورد">
-        <br><br>
-        <button onclick="checkPass()">دخول</button>
-        <p id="error" style="color: yellow;"></p>
+        <h2>🔒 أهلاً بكِ ياحبيبتي</h2>
+        <input type="password" id="pass-input" placeholder="اكتبي كلمة السر هنا">
+        <br>
+        <button onclick="checkPassword()">مفاجأة</button>
+        <p id="error-msg">كلمة السر خطأ يا حب!</p>
     </div>
 
+    <!-- المحتوى الرومانسي -->
     <div id="content">
-        <h1>بحبك يا وزة ❤️</h1>
+        <div class="photo-container">
+            <!-- صورتك -->
+            <img src="IMG-20260809-WA0007.jpg" alt="صورة حبيبتي">
+        </div>
+        <h1 class="content-title">بحبك يا وزة ❤️</h1>
+        <p class="content-text">أنتِ أجمل حاجة حصلتلي في حياتي، كل ثانية وأنتِ معايا. هذه الأغنية لكِ.</p>
         
-        <img src="IMG-20260809-WA0007.jpg" class="photo">
-        <br>
-        
-        <audio controls autoplay loop>
+        <!-- مشغل الأغنية -->
+        <audio controls loop class="audio-player">
             <source src="bee6069bf54cf80664d6ce9e97e8f3ac.mp3" type="audio/mpeg">
+            متصفحك لا يدعم تشغيل الصوت.
         </audio>
     </div>
 
     <script>
-        function checkPass() {
-            // تم تغيير كلمة السر هنا إلى love
-            if (document.getElementById("pass").value === "love") {
-                document.getElementById("login-box").style.display = "none";
-                document.getElementById("content").style.display = "block";
+        function checkPassword() {
+            const input = document.getElementById('pass-input').value;
+            // كلمة السر هي love
+            if (input === 'love') {
+                document.getElementById('login-box').style.display = 'none';
+                document.getElementById('content').style.display = 'block';
             } else {
-                document.getElementById("error").innerText = "كلمة السر خطأ يا حب!";
+                const errorMsg = document.getElementById('error-msg');
+                errorMsg.style.display = 'block';
+                input.value = ''; // مسح الحقل
             }
         }
     </script>
