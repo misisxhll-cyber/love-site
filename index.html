@@ -1,185 +1,1545 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مفاجأة لوزة ❤️</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        body, html {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            width: 100%;
-            font-family: 'Cairo', sans-serif;
-            overflow: hidden;
-            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fad0c4, #ffdde1);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sm تريند | منصة الأخبار والتواصل الاجتماعي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #0b1120;
+      --bg-surface: #111827;
+      --bg-surface-2: #1e293b;
+      --bg-hover: rgba(255, 255, 255, 0.04);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --accent: #38bdf8;
+      --accent-2: #2563eb;
+      --danger: #ef4444;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
 
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+    html[data-theme="light"] {
+      --bg-body: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f8fafc;
+      --bg-hover: rgba(15, 23, 42, 0.04);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: rgba(15, 23, 42, 0.12);
+      --accent: #0284c7;
+      --accent-2: #2563eb;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
 
-        .heart {
-            position: absolute;
-            top: -10%;
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 1.5em;
-            user-select: none;
-            pointer-events: none;
-            animation: fall linear infinite;
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
 
-        @keyframes fall {
-            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
-        }
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
 
-        #login-box {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: rgba(255, 255, 255, 0.9);
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            text-align: center;
-            width: 300px;
-        }
+    button { cursor: pointer; border: none; background: none; }
 
-        #login-box h2 { color: #d81b60; margin-bottom: 20px; font-size: 22px; }
-        #login-box input {
-            width: 100%;
-            padding: 15px;
-            margin-bottom: 15px;
-            border: 2px solid #f48fb1;
-            border-radius: 10px;
-            box-sizing: border-box;
-            font-size: 16px;
-        }
-        #login-box button {
-            background: linear-gradient(45deg, #d81b60, #ec407a);
-            color: white;
-            border: none;
-            padding: 15px 30px;
-            border-radius: 10px;
-            font-size: 18px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-        #error-msg { color: #c62828; margin-top: 10px; display: none; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
 
-        #content {
-            display: none;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            text-align: center;
-            width: 90%;
-            max-width: 400px;
-            background: rgba(255, 255, 255, 0.92);
-            padding: 30px;
-            border-radius: 25px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
-        }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-        .photo-container {
-            position: relative;
-            width: 160px;
-            height: 160px;
-            margin: 0 auto 15px auto;
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
 
-        .photo-container img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid white;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            animation: pulse 2s infinite;
-        }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
 
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(216, 27, 96, 0.4); }
-            70% { box-shadow: 0 0 0 15px rgba(216, 27, 96, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(216, 27, 96, 0); }
-        }
+    .search-box {
+      flex: 1;
+      max-width: 420px;
+      position: relative;
+    }
 
-        .content-title {
-            font-size: 28px;
-            color: #d81b60;
-            margin-bottom: 10px;
-            font-weight: bold;
-        }
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-2);
+      font-size: 0.92rem;
+    }
 
-        .content-text {
-            font-size: 16px;
-            color: #444;
-            margin-bottom: 20px;
-            line-height: 1.8;
-            font-weight: bold;
-        }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-        .audio-player {
-            width: 100%;
-            margin-top: 10px;
-            outline: none;
-            border-radius: 25px;
-        }
-    </style>
+    .btn {
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #fff;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: var(--bg-surface-2);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+    }
+
+    .breaking {
+      background: linear-gradient(90deg, #991b1b, #dc2626, #991b1b);
+      color: #fff;
+      font-size: 0.86rem;
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .breaking-tag {
+      background: #fff;
+      color: #b91c1c;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .marquee {
+      white-space: nowrap;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      animation: ticker 28s linear infinite;
+    }
+
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+
+    .layout {
+      max-width: 1280px;
+      margin: 18px auto;
+      padding: 0 16px 40px;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr) 310px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 104px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-align: right;
+    }
+
+    .nav-item:hover { background: var(--bg-hover); }
+    .nav-item.active {
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      color: var(--accent);
+    }
+
+    .user-mini {
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--bg-surface-2);
+      border: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      flex-shrink: 0;
+    }
+
+    .avatar-sm { width: 34px; height: 34px; }
+
+    .feed-tabs {
+      padding: 10px 14px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+    }
+
+    .tab-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      background: var(--bg-surface-2);
+      white-space: nowrap;
+    }
+
+    .tab-pill.active {
+      background: var(--accent-2);
+      color: #fff;
+    }
+
+    .composer {
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .composer-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .composer textarea {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg-surface-2);
+      padding: 12px;
+      font-size: 0.96rem;
+    }
+
+    .composer-controls {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .composer-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .composer-select, .composer-img-input {
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-2);
+      font-size: 0.85rem;
+    }
+
+    .preview-wrap {
+      margin-top: 12px;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      max-height: 290px;
+    }
+
+    .preview-wrap img {
+      width: 100%;
+      max-height: 290px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-remove {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.8);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .post-card {
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .post-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .verified {
+      color: #38bdf8;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .badge-cat {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 15%, transparent);
+      color: var(--accent);
+    }
+
+    .badge-urgent {
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+    }
+
+    .post-body {
+      margin: 12px 0;
+      white-space: pre-line;
+      font-size: 0.96rem;
+    }
+
+    .hashtag { color: var(--accent); font-weight: 700; }
+
+    .post-media {
+      margin: 10px 0 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .post-media img {
+      width: 100%;
+      max-height: 410px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .post-stats {
+      padding: 8px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .post-actions {
+      padding-top: 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .action-btn {
+      padding: 8px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .action-btn:hover { background: var(--bg-hover); color: var(--text-main); }
+    .action-btn.liked { color: var(--danger); }
+    .action-btn.saved { color: var(--warning); }
+
+    .comments-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .comment-item {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .comment-bubble {
+      background: var(--bg-surface-2);
+      padding: 8px 12px;
+      border-radius: 12px;
+      flex: 1;
+      font-size: 0.88rem;
+    }
+
+    .comment-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .comment-form input {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-2);
+      font-size: 0.86rem;
+    }
+
+    .right-rail {
+      position: sticky;
+      top: 104px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .widget { padding: 16px; }
+    .widget-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .trend-row {
+      padding: 9px 10px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .trend-row:hover { background: var(--bg-hover); cursor: pointer; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 470px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .auth-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-surface-2);
+      padding: 5px;
+      border-radius: 14px;
+      margin: 14px 0 18px;
+    }
+
+    .auth-switch button {
+      padding: 9px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .auth-switch button.active {
+      background: var(--accent-2);
+      color: #fff;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text-muted);
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-2);
+      font-size: 0.92rem;
+    }
+
+    .avatar-picker {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .avatar-choice {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid transparent;
+    }
+
+    .avatar-choice.selected { border-color: var(--accent); transform: scale(1.06); }
+    .avatar-choice img { width: 100%; height: 100%; object-fit: cover; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 100;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--accent);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .toast.show { display: block; }
+
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 1024px) {
+      .layout { grid-template-columns: 210px minmax(0, 1fr); }
+      .right-rail { display: none; }
+    }
+
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; flex-direction: row; flex-wrap: wrap; }
+      .nav-item { width: auto; flex: 1 1 45%; }
+      .user-mini { width: 100%; }
+      .search-box { display: none; }
+    }
+  </style>
 </head>
 <body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">SM</div>
+        <span>Sm تريند</span>
+      </div>
 
-    <script>
-        function createHeart() {
-            const heart = document.createElement('div');
-            heart.classList.add('heart');
-            heart.innerHTML = '❤️';
-            heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
-            document.body.appendChild(heart);
-            setTimeout(() => { heart.remove(); }, 5000);
-        }
-        setInterval(createHeart, 300);
-    </script>
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="ابحث عن منشور، خبر، حساب أو #هاشتاج..." />
+      </div>
 
-    <div id="login-box">
-        <h2>🔒 نورتي موقعك يوزه</h2>
-        <input type="password" id="pass-input" placeholder="اكتبي كلمة السر">
-        <br>
-        <button onclick="checkPassword()">دخول</button>
-        <p id="error-msg">كلمة السر خطأ يا حب!</p>
+      <div class="top-actions" id="topAuthActions">
+        <button class="btn btn-outline" id="themeBtn" title="تبديل المظهر">🌓</button>
+      </div>
     </div>
 
-    <div id="content">
-        <div class="photo-container">
-            <img src="IMG-20260809-WA0007.jpg" alt="صورة الدكتورة">
+    <div class="breaking">
+      <span class="breaking-tag">عاجل</span>
+      <div class="marquee">
+        <div class="marquee-track" id="breakingTrack"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="card sidebar">
+      <button class="nav-item active" data-nav="home"><span>🏠 الرئيسية</span></button>
+      <button class="nav-item" data-nav="news"><span>📰 الأخبار</span></button>
+      <button class="nav-item" data-nav="saved"><span>🔖 المحفوظات</span></button>
+      <button class="nav-item" data-nav="profile"><span>👤 ملفي الشخصي</span></button>
+      <div class="user-mini" id="sidebarUserBox"></div>
+    </aside>
+
+    <main>
+      <div class="card feed-tabs" id="categoryTabs">
+        <button class="tab-pill active" data-cat="all">الكل</button>
+        <button class="tab-pill" data-cat="عاجل">عاجل</button>
+        <button class="tab-pill" data-cat="رياضة">رياضة</button>
+        <button class="tab-pill" data-cat="تكنولوجيا">تكنولوجيا</button>
+        <button class="tab-pill" data-cat="منوعات">منوعات</button>
+      </div>
+
+      <section class="card composer" id="composerSection"></section>
+
+      <section id="feedList"></section>
+    </main>
+
+    <aside class="right-rail">
+      <div class="card widget">
+        <div class="widget-title">🔥 الأكثر تداولاً الآن</div>
+        <div id="trendsList"></div>
+      </div>
+
+      <div class="card widget">
+        <div class="widget-title">👥 حسابات مقترحة</div>
+        <div id="suggestedList"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- بوابة تسجيل الدخول وإنشاء الحساب -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="font-size:1.15rem;font-weight:800;">بوابة Sm تريند</h2>
+        <button class="btn btn-outline" id="closeAuthModal">✕</button>
+      </div>
+
+      <div class="auth-switch">
+        <button id="switchLogin" class="active">تسجيل الدخول</button>
+        <button id="switchRegister">حساب جديد</button>
+      </div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label>البريد الإلكتروني أو اسم المستخدم</label>
+          <input id="loginIdentifier" type="text" required placeholder="مثال: ahmed@smtrend.com أو @ahmed" />
         </div>
-        <h1 class="content-title">بحبك اوي يا وزة 💍❤️</h1>
-        <p class="content-text">بحب حنيتك وبحب شطرتك يادكتوره<br>فاضل علي الحلم تكه ياحلمي ✨</p>
-        
-        <audio controls loop class="audio-player">
-            <source src="bee6069bf54cf80664d6ce9e97e8f3ac.mp3" type="audio/mpeg">
-        </audio>
-    </div>
+        <div class="field">
+          <label>كلمة المرور</label>
+          <input id="loginPassword" type="password" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:11px;">دخول إلى حسابي</button>
+        <div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="btn btn-outline" id="demoUserBtn" style="justify-content:center;">دخول حساب عادي</button>
+          <button type="button" class="btn btn-outline" id="demoPressBtn" style="justify-content:center;">دخول صحفي ✓</button>
+        </div>
+      </form>
 
-    <script>
-        function checkPassword() {
-            const input = document.getElementById('pass-input').value;
-            if (input === 'love') {
-                document.getElementById('login-box').style.display = 'none';
-                document.getElementById('content').style.display = 'block';
-            } else {
-                document.getElementById('error-msg').style.display = 'block';
-            }
+      <form id="registerForm" style="display:none;">
+        <div class="field">
+          <label>الاسم الكامل</label>
+          <input id="regName" type="text" required placeholder="اكتب اسمك هنا" />
+        </div>
+        <div class="field">
+          <label>اسم المستخدم (@username)</label>
+          <input id="regHandle" type="text" required placeholder="مثال: kareem_ali" />
+        </div>
+        <div class="field">
+          <label>البريد الإلكتروني</label>
+          <input id="regEmail" type="email" required placeholder="name@example.com" />
+        </div>
+        <div class="field">
+          <label>كلمة المرور</label>
+          <input id="regPassword" type="password" required minlength="4" placeholder="4 أحرف على الأقل" />
+        </div>
+        <div class="field">
+          <label>نوع الحساب</label>
+          <select id="regRole">
+            <option value="عضو في Sm تريند">مستخدم عادي</option>
+            <option value="صحفي ومراسل أخبار">صحفي / ناشر أخبار (شارة ✓)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>اختر صورة رمزية</label>
+          <div class="avatar-picker" id="avatarPicker"></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:11px;">إنشاء الحساب الآن</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل الملف الشخصي -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 style="font-size:1.1rem;font-weight:800;">تعديل الملف الشخصي</h2>
+        <button class="btn btn-outline" id="closeProfileModal">✕</button>
+      </div>
+      <form id="profileForm">
+        <div class="field">
+          <label>الاسم</label>
+          <input id="editName" type="text" required />
+        </div>
+        <div class="field">
+          <label>النبذة التعريفية (Bio)</label>
+          <textarea id="editBio" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">حفظ التعديلات</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const AVATARS = [
+      "https://api.dicebear.com/7.x/avataaars/svg?seed=SmTrend1",
+      "https://api.dicebear.com/7.x/avataaars/svg?seed=SmTrend2",
+      "https://api.dicebear.com/7.x/avataaars/svg?seed=SmTrend3",
+      "https://api.dicebear.com/7.x/avataaars/svg?seed=SmTrend4",
+      "https://api.dicebear.com/7.x/avataaars/svg?seed=SmTrend5"
+    ];
+
+    const DEFAULT_USERS = [
+      {
+        id: "u_press",
+        name: "موجز الأخبار",
+        handle: "sm_news",
+        email: "news@smtrend.com",
+        password: "123",
+        role: "صحفي ومراسل أخبار",
+        verified: true,
+        bio: "تغطية مباشرة لأهم الأخبار العاجلة والتقارير اليومية على Sm تريند.",
+        avatar: AVATARS[1]
+      },
+      {
+        id: "u_user",
+        name: "أحمد منصور",
+        handle: "ahmed_m",
+        email: "ahmed@smtrend.com",
+        password: "123",
+        role: "عضو في Sm تريند",
+        verified: false,
+        bio: "متابع للأخبار والرياضة والتكنولوجيا.",
+        avatar: AVATARS[0]
+      }
+    ];
+
+    const DEFAULT_POSTS = [
+      {
+        id: "p1",
+        authorId: "u_press",
+        category: "عاجل",
+        text: "انطلاق النسخة الجديدة من منصة Sm تريند لمتابعة الأخبار العاجلة ومشاركة الآراء والتعليقات الفورية في مكان واحد.\n#Sm_تريند #أخبار_عاجلة",
+        image: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1000&q=75",
+        createdAt: "منذ 15 دقيقة",
+        likes: ["u_user"],
+        reposts: 18,
+        savedBy: [],
+        comments: [
+          { id: "c1", authorId: "u_user", text: "بداية قوية جداً وشكل المنصة مريح ومرتب.", time: "منذ 10 دقائق" }
+        ]
+      },
+      {
+        id: "p2",
+        authorId: "u_user",
+        category: "تكنولوجيا",
+        text: "أدوات الذكاء الاصطناعي وتطوير الويب السريع غيرت طريقة بناء التطبيقات بالكامل خلال الفترة الأخيرة. ما أكثر أداة تعتمد عليها يومياً؟\n#تكنولوجيا #ذكاء_اصطناعي",
+        image: "",
+        createdAt: "منذ ساعة",
+        likes: ["u_press"],
+        reposts: 7,
+        savedBy: ["u_user"],
+        comments: []
+      },
+      {
+        id: "p3",
+        authorId: "u_press",
+        category: "رياضة",
+        text: "قمة كروية مرتقبة هذا الأسبوع تشعل نقاشات الجماهير وتحليلات المدربين قبل صافرة البداية.\n#رياضة #كرة_القدم",
+        image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1000&q=75",
+        createdAt: "منذ ساعتين",
+        likes: [],
+        reposts: 12,
+        savedBy: [],
+        comments: []
+      }
+    ];
+
+    const STORAGE_KEYS = {
+      users: "sm_trend_users_v1",
+      posts: "sm_trend_posts_v1",
+      session: "sm_trend_session_v1",
+      theme: "sm_trend_theme_v1"
+    };
+
+    function loadState() {
+      const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.users) || "null") || DEFAULT_USERS;
+      const posts = JSON.parse(localStorage.getItem(STORAGE_KEYS.posts) || "null") || DEFAULT_POSTS;
+      const currentUserId = localStorage.getItem(STORAGE_KEYS.session) || null;
+      const theme = localStorage.getItem(STORAGE_KEYS.theme) || "dark";
+      return { users, posts, currentUserId, theme };
+    }
+
+    let state = loadState();
+    let activeNav = "home";
+    let activeCategory = "all";
+    let searchQuery = "";
+    let selectedAvatar = AVATARS[0];
+    let pendingImageData = "";
+
+    function saveAll() {
+      localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(state.users));
+      localStorage.setItem(STORAGE_KEYS.posts, JSON.stringify(state.posts));
+      if (state.currentUserId) {
+        localStorage.setItem(STORAGE_KEYS.session, state.currentUserId);
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.session);
+      }
+      localStorage.setItem(STORAGE_KEYS.theme, state.theme);
+    }
+
+    function getCurrentUser() {
+      return state.users.find(u => u.id === state.currentUserId) || null;
+    }
+
+    function getUserById(id) {
+      return state.users.find(u => u.id === id) || {
+        name: "مستخدم Sm تريند",
+        handle: "member",
+        role: "عضو",
+        verified: false,
+        avatar: AVATARS[0]
+      };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function formatPostText(text) {
+      return escapeHtml(text).replace(/(#[\u0600-\u06FF\w_]+)/g, '<span class="hashtag">$1</span>');
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+    }
+
+    function renderBreaking() {
+      const items = [
+        "أهلاً بك في Sm تريند — منصة الأخبار والتواصل الاجتماعي",
+        "سجّل دخولك أو أنشئ حساباً جديداً لنشر المنشورات والتعليقات",
+        "تابع أحدث الأخبار والهاشتاجات النشطة لحظة بلحظة"
+      ];
+      const joined = items.join("  •  ");
+      document.getElementById("breakingTrack").textContent = `${joined}  •  ${joined}`;
+    }
+
+    function renderTopbarAuth() {
+      const user = getCurrentUser();
+      const container = document.getElementById("topAuthActions");
+      const themeBtn = document.getElementById("themeBtn");
+
+      if (user) {
+        container.innerHTML = `
+          <span style="font-weight:700;font-size:0.86rem;">مرحباً، ${escapeHtml(user.name)}</span>
+          <button class="btn btn-danger" id="logoutTopBtn">خروج</button>
+        `;
+        container.prepend(themeBtn);
+        document.getElementById("logoutTopBtn").addEventListener("click", logout);
+      } else {
+        container.innerHTML = `
+          <button class="btn btn-outline" id="openLoginTopBtn">تسجيل الدخول</button>
+          <button class="btn btn-primary" id="openRegTopBtn">حساب جديد</button>
+        `;
+        container.prepend(themeBtn);
+        document.getElementById("openLoginTopBtn").addEventListener("click", () => openAuthModal("login"));
+        document.getElementById("openRegTopBtn").addEventListener("click", () => openAuthModal("register"));
+      }
+    }
+
+    function renderSidebarUser() {
+      const user = getCurrentUser();
+      const box = document.getElementById("sidebarUserBox");
+      if (!user) {
+        box.innerHTML = `
+          <div style="width:100%;">
+            <div style="font-weight:800;font-size:0.9rem;margin-bottom:6px;">أنت تتصفح كزائر</div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;" id="sidebarAuthBtn">دخول / إنشاء حساب</button>
+          </div>
+        `;
+        document.getElementById("sidebarAuthBtn").addEventListener("click", () => openAuthModal("login"));
+        return;
+      }
+
+      box.innerHTML = `
+        <img class="avatar" src="${user.avatar}" alt="${escapeHtml(user.name)}" />
+        <div style="min-width:0;flex:1;">
+          <div style="font-weight:800;font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+            ${escapeHtml(user.name)} ${user.verified ? '<span class="verified">✓</span>' : ''}
+          </div>
+          <div style="font-size:0.78rem;color:var(--text-muted);">@${escapeHtml(user.handle)}</div>
+        </div>
+      `;
+    }
+
+    function renderComposer() {
+      const user = getCurrentUser();
+      const sec = document.getElementById("composerSection");
+
+      if (!user) {
+        sec.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div>
+              <div style="font-weight:800;font-size:1rem;">شارك رأيك أو انشر خبراً على Sm تريند</div>
+              <div style="font-size:0.86rem;color:var(--text-muted);">سجّل دخولك أو أنشئ حساباً جديداً لتبدأ النشر والتفاعل.</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-outline" id="compLoginBtn">تسجيل الدخول</button>
+              <button class="btn btn-primary" id="compRegBtn">إنشاء حساب</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("compLoginBtn").addEventListener("click", () => openAuthModal("login"));
+        document.getElementById("compRegBtn").addEventListener("click", () => openAuthModal("register"));
+        return;
+      }
+
+      sec.innerHTML = `
+        <div class="composer-row">
+          <img class="avatar" src="${user.avatar}" alt="${escapeHtml(user.name)}" />
+          <div style="flex:1;">
+            <textarea id="postText" placeholder="ماذا يحدث الآن؟ اكتب منشوراً أو خبراً..."></textarea>
+            <div id="imagePreviewBox"></div>
+            <div class="composer-controls">
+              <div class="composer-left">
+                <select id="postCategory" class="composer-select">
+                  <option value="منوعات">منوعات</option>
+                  <option value="عاجل">عاجل</option>
+                  <option value="رياضة">رياضة</option>
+                  <option value="تكنولوجيا">تكنولوجيا</option>
+                </select>
+                <label class="btn btn-outline" style="padding:7px 11px;font-size:0.83rem;">
+                  📷 صورة من الجهاز
+                  <input id="postFileInput" type="file" accept="image/*" hidden />
+                </label>
+                <input id="postImageUrl" type="url" class="composer-img-input" placeholder="أو رابط صورة..." style="width:165px;" />
+              </div>
+              <button class="btn btn-primary" id="publishPostBtn">نشر</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const fileInput = document.getElementById("postFileInput");
+      const urlInput = document.getElementById("postImageUrl");
+
+      fileInput.addEventListener("change", () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          pendingImageData = reader.result;
+          urlInput.value = "";
+          renderImagePreview();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      urlInput.addEventListener("input", () => {
+        pendingImageData = urlInput.value.trim();
+        renderImagePreview();
+      });
+
+      document.getElementById("publishPostBtn").addEventListener("click", createPost);
+    }
+
+    function renderImagePreview() {
+      const box = document.getElementById("imagePreviewBox");
+      if (!box) return;
+      if (!pendingImageData) {
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = `
+        <div class="preview-wrap">
+          <img src="${escapeHtml(pendingImageData)}" alt="معاينة الصورة" />
+          <button type="button" class="preview-remove" id="removePreviewBtn">إزالة</button>
+        </div>
+      `;
+      document.getElementById("removePreviewBtn").addEventListener("click", () => {
+        pendingImageData = "";
+        const urlInput = document.getElementById("postImageUrl");
+        const fileInput = document.getElementById("postFileInput");
+        if (urlInput) urlInput.value = "";
+        if (fileInput) fileInput.value = "";
+        renderImagePreview();
+      });
+    }
+
+    function createPost() {
+      const user = getCurrentUser();
+      if (!user) return openAuthModal("login");
+      const textEl = document.getElementById("postText");
+      const catEl = document.getElementById("postCategory");
+      const content = textEl.value.trim();
+      if (!content && !pendingImageData) {
+        return showToast("اكتب نصاً أو أضف صورة أولاً");
+      }
+
+      const newPost = {
+        id: "p_" + Date.now(),
+        authorId: user.id,
+        category: catEl.value,
+        text: content,
+        image: pendingImageData,
+        createdAt: "الآن",
+        likes: [],
+        reposts: 0,
+        savedBy: [],
+        comments: []
+      };
+
+      state.posts.unshift(newPost);
+      pendingImageData = "";
+      saveAll();
+      textEl.value = "";
+      renderComposer();
+      renderFeed();
+      renderTrends();
+      showToast("تم نشر المنشور بنجاح");
+    }
+
+    function getFilteredPosts() {
+      const user = getCurrentUser();
+      return state.posts.filter(post => {
+        const author = getUserById(post.authorId);
+        if (activeNav === "news" && post.category !== "عاجل" && !author.verified) return false;
+        if (activeNav === "saved") {
+          if (!user || !post.savedBy.includes(user.id)) return false;
         }
-    </script>
+        if (activeNav === "profile") {
+          if (!user || post.authorId !== user.id) return false;
+        }
+        if (activeNav === "home" && activeCategory !== "all" && post.category !== activeCategory) {
+          return false;
+        }
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          const matchText = post.text.toLowerCase().includes(q);
+          const matchAuthor = author.name.toLowerCase().includes(q) || author.handle.toLowerCase().includes(q);
+          const matchCat = post.category.toLowerCase().includes(q);
+          if (!matchText && !matchAuthor && !matchCat) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderProfileBannerIfNeeded() {
+      if (activeNav !== "profile") return "";
+      const user = getCurrentUser();
+      if (!user) {
+        return `
+          <div class="card post-card" style="text-align:center;">
+            <div style="font-weight:800;margin-bottom:8px;">سجّل دخولك لعرض ملفك الشخصي</div>
+            <button class="btn btn-primary" id="profLoginBtn">تسجيل الدخول</button>
+          </div>
+        `;
+      }
+      const myPostsCount = state.posts.filter(p => p.authorId === user.id).length;
+      return `
+        <div class="card post-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <img class="avatar" style="width:62px;height:62px;" src="${user.avatar}" alt="${escapeHtml(user.name)}" />
+              <div>
+                <div style="font-size:1.12rem;font-weight:800;">
+                  ${escapeHtml(user.name)} ${user.verified ? '<span class="verified">✓</span>' : ''}
+                </div>
+                <div style="font-size:0.85rem;color:var(--text-muted);">@${escapeHtml(user.handle)} • ${escapeHtml(user.role)}</div>
+                <p style="margin-top:6px;font-size:0.9rem;">${escapeHtml(user.bio || "لا توجد نبذة تعريفية بعد.")}</p>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-outline" id="editProfileBtn">تعديل الملف</button>
+              <button class="btn btn-danger" id="logoutProfileBtn">تسجيل الخروج</button>
+            </div>
+          </div>
+          <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:0.86rem;color:var(--text-muted);">
+            عدد منشوراتك: <strong style="color:var(--text-main);">${myPostsCount}</strong>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFeed() {
+      const feedEl = document.getElementById("feedList");
+      const user = getCurrentUser();
+      const posts = getFilteredPosts();
+      let html = renderProfileBannerIfNeeded();
+
+      if (!posts.length) {
+        html += `<div class="card empty">لا توجد منشورات مطابقة للعرض حالياً.</div>`;
+        feedEl.innerHTML = html;
+        bindProfileBannerEvents();
+        return;
+      }
+
+      html += posts.map(post => {
+        const author = getUserById(post.authorId);
+        const isLiked = user ? post.likes.includes(user.id) : false;
+        const isSaved = user ? post.savedBy.includes(user.id) : false;
+        const canDelete = user && user.id === post.authorId;
+
+        const commentsHtml = post.comments.map(c => {
+          const cAuthor = getUserById(c.authorId);
+          return `
+            <div class="comment-item">
+              <img class="avatar avatar-sm" src="${cAuthor.avatar}" alt="${escapeHtml(cAuthor.name)}" />
+              <div class="comment-bubble">
+                <div style="font-weight:800;font-size:0.82rem;">${escapeHtml(cAuthor.name)} <span style="font-weight:400;color:var(--text-muted);">• ${escapeHtml(c.time)}</span></div>
+                <div>${escapeHtml(c.text)}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article class="card post-card" data-post-id="${post.id}">
+            <div class="post-header">
+              <div class="post-author">
+                <img class="avatar" src="${author.avatar}" alt="${escapeHtml(author.name)}" />
+                <div>
+                  <div style="font-weight:800;font-size:0.94rem;">
+                    ${escapeHtml(author.name)} ${author.verified ? '<span class="verified">✓</span>' : ''}
+                  </div>
+                  <div style="font-size:0.78rem;color:var(--text-muted);">@${escapeHtml(author.handle)} • ${escapeHtml(post.createdAt)}</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="badge-cat ${post.category === "عاجل" ? "badge-urgent" : ""}">${escapeHtml(post.category)}</span>
+                ${canDelete ? `<button class="btn btn-danger" style="padding:4px 9px;font-size:0.78rem;" data-action="delete">حذف</button>` : ""}
+              </div>
+            </div>
+
+            ${post.text ? `<div class="post-body">${formatPostText(post.text)}</div>` : ""}
+            ${post.image ? `<div class="post-media"><img src="${escapeHtml(post.image)}" alt="صورة المنشور" loading="lazy" /></div>` : ""}
+
+            <div class="post-stats">
+              <span>${post.likes.length} إعجاب</span>
+              <span>${post.comments.length} تعليق • ${post.reposts} إعادة نشر</span>
+            </div>
+
+            <div class="post-actions">
+              <button class="action-btn ${isLiked ? "liked" : ""}" data-action="like">♥ إعجاب</button>
+              <button class="action-btn" data-action="focus-comment">💬 تعليق</button>
+              <button class="action-btn" data-action="repost">🔁 نشر</button>
+              <button class="action-btn ${isSaved ? "saved" : ""}" data-action="save">🔖 حفظ</button>
+            </div>
+
+            <div class="comments-box">
+              ${commentsHtml}
+              <form class="comment-form" data-comment-form>
+                <input type="text" placeholder="اكتب تعليقاً..." required />
+                <button type="submit" class="btn btn-primary" style="padding:7px 13px;font-size:0.82rem;">إرسال</button>
+              </form>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      feedEl.innerHTML = html;
+      bindProfileBannerEvents();
+    }
+
+    function bindProfileBannerEvents() {
+      const profLogin = document.getElementById("profLoginBtn");
+      const editBtn = document.getElementById("editProfileBtn");
+      const logoutBtn = document.getElementById("logoutProfileBtn");
+
+      if (profLogin) profLogin.addEventListener("click", () => openAuthModal("login"));
+      if (editBtn) {
+        editBtn.addEventListener("click", () => {
+          const u = getCurrentUser();
+          document.getElementById("editName").value = u.name;
+          document.getElementById("editBio").value = u.bio || "";
+          document.getElementById("profileModal").classList.add("open");
+        });
+      }
+      if (logoutBtn) logoutBtn.addEventListener("click", logout);
+    }
+
+    function renderTrends() {
+      const counts = {};
+      state.posts.forEach(p => {
+        const matches = p.text.match(/#[\u0600-\u06FF\w_]+/g) || [];
+        matches.forEach(tag => {
+          counts[tag] = (counts[tag] || 0) + 1;
+        });
+      });
+
+      const list = Object.entries(counts)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5);
+
+      const container = document.getElementById("trendsList");
+      if (!list.length) {
+        container.innerHTML = `<div style="font-size:0.85rem;color:var(--text-muted);">لا توجد هاشتاجات بعد</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(([tag, count]) => `
+        <div class="trend-row" data-tag="${escapeHtml(tag)}">
+          <span style="font-weight:800;color:var(--accent);">${escapeHtml(tag)}</span>
+          <span style="font-size:0.8rem;color:var(--text-muted);">${count} منشور</span>
+        </div>
+      `).join("");
+
+      container.querySelectorAll(".trend-row").forEach(row => {
+        row.addEventListener("click", () => {
+          const tag = row.getAttribute("data-tag");
+          searchQuery = tag;
+          document.getElementById("searchInput").value = tag;
+          renderFeed();
+        });
+      });
+    }
+
+    function renderSuggested() {
+      const container = document.getElementById("suggestedList");
+      container.innerHTML = state.users.slice(0, 3).map(u => `
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <img class="avatar avatar-sm" src="${u.avatar}" alt="${escapeHtml(u.name)}" />
+          <div style="min-width:0;flex:1;">
+            <div style="font-weight:800;font-size:0.86rem;">${escapeHtml(u.name)} ${u.verified ? '<span class="verified">✓</span>' : ''}</div>
+            <div style="font-size:0.76rem;color:var(--text-muted);">@${escapeHtml(u.handle)}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderAvatarPicker() {
+      const picker = document.getElementById("avatarPicker");
+      picker.innerHTML = AVATARS.map((url, idx) => `
+        <button type="button" class="avatar-choice ${url === selectedAvatar ? "selected" : ""}" data-avatar-idx="${idx}">
+          <img src="${url}" alt="صورة رمزية" />
+        </button>
+      `).join("");
+
+      picker.querySelectorAll(".avatar-choice").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedAvatar = AVATARS[Number(btn.getAttribute("data-avatar-idx"))];
+          renderAvatarPicker();
+        });
+      });
+    }
+
+    function openAuthModal(mode) {
+      renderAvatarPicker();
+      setAuthMode(mode);
+      document.getElementById("authModal").classList.add("open");
+    }
+
+    function closeAuthModal() {
+      document.getElementById("authModal").classList.remove("open");
+    }
+
+    function setAuthMode(mode) {
+      const isLogin = mode === "login";
+      document.getElementById("switchLogin").classList.toggle("active", isLogin);
+      document.getElementById("switchRegister").classList.toggle("active", !isLogin);
+      document.getElementById("loginForm").style.display = isLogin ? "block" : "none";
+      document.getElementById("registerForm").style.display = isLogin ? "none" : "block";
+    }
+
+    function loginAsUser(user) {
+      state.currentUserId = user.id;
+      saveAll();
+      closeAuthModal();
+      renderAll();
+      showToast(`تم تسجيل الدخول بحساب ${user.name}`);
+    }
+
+    function logout() {
+      state.currentUserId = null;
+      saveAll();
+      if (activeNav === "profile" || activeNav === "saved") activeNav = "home";
+      renderAll();
+      showToast("تم تسجيل الخروج");
+    }
+
+    function renderAll() {
+      renderBreaking();
+      renderTopbarAuth();
+      renderSidebarUser();
+      renderComposer();
+      renderFeed();
+      renderTrends();
+      renderSuggested();
+    }
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveAll();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value.trim();
+      renderFeed();
+    });
+
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeNav = btn.getAttribute("data-nav");
+        renderFeed();
+      });
+    });
+
+    document.querySelectorAll("#categoryTabs .tab-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#categoryTabs .tab-pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        activeCategory = pill.getAttribute("data-cat");
+        activeNav = "home";
+        document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.getAttribute("data-nav") === "home"));
+        renderFeed();
+      });
+    });
+
+    document.getElementById("feedList").addEventListener("click", e => {
+      const actionBtn = e.target.closest("[data-action]");
+      if (!actionBtn) return;
+      const postEl = e.target.closest("[data-post-id]");
+      if (!postEl) return;
+
+      const postId = postEl.getAttribute("data-post-id");
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+
+      const action = actionBtn.getAttribute("data-action");
+      const user = getCurrentUser();
+
+      if (action === "focus-comment") {
+        const input = postEl.querySelector(".comment-form input");
+        if (input) input.focus();
+        return;
+      }
+
+      if (action === "repost") {
+        post.reposts += 1;
+        saveAll();
+        renderFeed();
+        showToast("تمت إعادة النشر");
+        return;
+      }
+
+      if (!user) {
+        openAuthModal("login");
+        showToast("سجّل دخولك أولاً للتفاعل مع المنشورات");
+        return;
+      }
+
+      if (action === "like") {
+        const idx = post.likes.indexOf(user.id);
+        if (idx === -1) post.likes.push(user.id);
+        else post.likes.splice(idx, 1);
+        saveAll();
+        renderFeed();
+      } else if (action === "save") {
+        const idx = post.savedBy.indexOf(user.id);
+        if (idx === -1) post.savedBy.push(user.id);
+        else post.savedBy.splice(idx, 1);
+        saveAll();
+        renderFeed();
+        showToast(idx === -1 ? "تم الحفظ في المحفوظات" : "تمت الإزالة من المحفوظات");
+      } else if (action === "delete") {
+        if (post.authorId !== user.id) return;
+        state.posts = state.posts.filter(p => p.id !== postId);
+        saveAll();
+        renderFeed();
+        renderTrends();
+        showToast("تم حذف المنشور");
+      }
+    });
+
+    document.getElementById("feedList").addEventListener("submit", e => {
+      const form = e.target.closest("[data-comment-form]");
+      if (!form) return;
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) {
+        openAuthModal("login");
+        showToast("سجّل دخولك لكتابة تعليق");
+        return;
+      }
+      const postEl = form.closest("[data-post-id]");
+      const post = state.posts.find(p => p.id === postEl.getAttribute("data-post-id"));
+      const input = form.querySelector("input");
+      const text = input.value.trim();
+      if (!text || !post) return;
+
+      post.comments.push({
+        id: "c_" + Date.now(),
+        authorId: user.id,
+        text,
+        time: "الآن"
+      });
+      saveAll();
+      renderFeed();
+    });
+
+    document.getElementById("closeAuthModal").addEventListener("click", closeAuthModal);
+    document.getElementById("switchLogin").addEventListener("click", () => setAuthMode("login"));
+    document.getElementById("switchRegister").addEventListener("click", () => setAuthMode("register"));
+
+    document.getElementById("demoUserBtn").addEventListener("click", () => loginAsUser(state.users[1] || state.users[0]));
+    document.getElementById("demoPressBtn").addEventListener("click", () => loginAsUser(state.users[0]));
+
+    document.getElementById("loginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const idVal = document.getElementById("loginIdentifier").value.trim().toLowerCase().replace(/^@/, "");
+      const passVal = document.getElementById("loginPassword").value;
+
+      const found = state.users.find(u =>
+        (u.email.toLowerCase() === idVal || u.handle.toLowerCase() === idVal) && u.password === passVal
+      );
+
+      if (!found) {
+        return showToast("بيانات الدخول غير صحيحة");
+      }
+      loginAsUser(found);
+    });
+
+    document.getElementById("registerForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const handle = document.getElementById("regHandle").value.trim().replace(/^@/, "").replace(/\s+/g, "_");
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const password = document.getElementById("regPassword").value;
+      const role = document.getElementById("regRole").value;
+
+      if (!name || !handle || !email || !password) return;
+
+      const exists = state.users.some(u => u.handle.toLowerCase() === handle.toLowerCase() || u.email.toLowerCase() === email);
+      if (exists) {
+        return showToast("اسم المستخدم أو البريد الإلكتروني مستخدم بالفعل");
+      }
+
+      const newUser = {
+        id: "u_" + Date.now(),
+        name,
+        handle,
+        email,
+        password,
+        role,
+        verified: role.includes("صحفي"),
+        bio: "عضو جديد في منصة Sm تريند.",
+        avatar: selectedAvatar
+      };
+
+      state.users.push(newUser);
+      loginAsUser(newUser);
+    });
+
+    document.getElementById("closeProfileModal").addEventListener("click", () => {
+      document.getElementById("profileModal").classList.remove("open");
+    });
+
+    document.getElementById("profileForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+      user.name = document.getElementById("editName").value.trim() || user.name;
+      user.bio = document.getElementById("editBio").value.trim();
+      saveAll();
+      document.getElementById("profileModal").classList.remove("open");
+      renderAll();
+      showToast("تم تحديث الملف الشخصي");
+    });
+
+    applyTheme();
+    renderAll();
+  </script>
 </body>
 </html>
